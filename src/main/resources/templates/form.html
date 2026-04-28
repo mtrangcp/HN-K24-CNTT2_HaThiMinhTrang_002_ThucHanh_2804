@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Form </title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+
+<div class="container mt-5 mb-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 th:text="${isEdit} ? 'CẬP NHẬT SÁCH' : 'THÊM MỚI SÁCH'"></h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form th:action="@{/books/save}"
+                          th:object="${book}"
+                          method="post">
+
+                        <input type="hidden" th:field="*{id}">
+
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tiêu đề</label>
+
+                            <input type="text"
+                                   th:field="*{title}"
+                                   class="form-control"
+                                   placeholder="Nhập tiêu đề sách">
+
+                            <div class="text-danger mt-1"
+                                 th:if="${#fields.hasErrors('title')}"
+                                 th:errors="*{title}">
+                            </div>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tác giả</label>
+
+                            <input type="text"
+                                   th:field="*{author}"
+                                   class="form-control"
+                                   placeholder="Nhập tên tác giả">
+
+                            <div class="text-danger mt-1"
+                                 th:if="${#fields.hasErrors('author')}"
+                                 th:errors="*{author}">
+                            </div>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">ISBN</label>
+
+                            <input type="text"
+                                   th:field="*{isbn}"
+                                   class="form-control"
+                                   placeholder="13 chữ số">
+
+                            <div class="text-danger mt-1"
+                                 th:if="${#fields.hasErrors('isbn')}"
+                                 th:errors="*{isbn}">
+                            </div>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Năm xuất bản</label>
+
+                            <input type="number"
+                                   th:field="*{publicationYear}"
+                                   class="form-control"
+                                   placeholder="VD: 2024">
+
+                            <div class="text-danger mt-1"
+                                 th:if="${#fields.hasErrors('publicationYear')}"
+                                 th:errors="*{publicationYear}">
+                            </div>
+                        </div>
+
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Giá bán</label>
+
+                            <input type="number"
+                                   th:field="*{price}"
+                                   class="form-control"
+                                   placeholder="1000 - 1000000">
+
+                            <div class="text-danger mt-1"
+                                 th:if="${#fields.hasErrors('price')}"
+                                 th:errors="*{price}">
+                            </div>
+                        </div>
+
+
+                        <div class="d-flex justify-content-between">
+
+                            <a th:href="@{/books}" class="btn btn-secondary px-4">
+                                Quay lại
+                            </a>
+
+                            <button type="submit" class="btn btn-success px-4">
+                                <span th:text="${isEdit} ? 'Cập nhật' : 'Lưu mới'"></span>
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>List Books</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">QUẢN LÝ SÁCH THƯ VIỆN</h2>
+
+    <div th:if="${bookPage.totalElements == 0}"
+         class="alert alert-warning text-center">
+        Chưa có sách nào trong thư viện.
+    </div>
+
+
+    <div class="row mb-3">
+        <div class="col-md-8">
+            <form th:action="@{/books}" method="get" class="d-flex gap-2">
+                <input type="text"
+                       name="keyword"
+                       class="form-control"
+                       placeholder="Nhập tiêu đề hoặc tác giả..."
+                       th:value="${keyword}">
+
+                <button class="btn btn-primary">Tìm kiếm</button>
+
+                <a th:href="@{/books}" class="btn btn-secondary">Reset</a>
+            </form>
+        </div>
+
+        <div class="col-md-4 text-end">
+            <a th:href="@{/books/create}" class="btn btn-success">
+                + Thêm sách
+            </a>
+        </div>
+    </div>
+
+
+    <table class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th>STT</th>
+
+            <th>
+                <a class="text-white "
+                   th:href="@{/books(
+                        page=${currentPage},
+                        keyword=${keyword},
+                        sortField='title',
+                        sortDir=${reverseSortDir})}">
+                    Tiêu đề
+                </a>
+            </th>
+
+            <th>Tác giả</th>
+
+            <th>ISBN</th>
+
+            <th>
+                <a class="text-white "
+                   th:href="@{/books(
+                        page=${currentPage},
+                        keyword=${keyword},
+                        sortField='publicationYear',
+                        sortDir=${reverseSortDir})}">
+                    Năm XB
+                </a>
+            </th>
+
+            <th>
+                <a class="text-white "
+                   th:href="@{/books(
+                        page=${currentPage},
+                        keyword=${keyword},
+                        sortField='price',
+                        sortDir=${reverseSortDir})}">
+                    Giá
+                </a>
+            </th>
+
+            <th>Thao tác</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="book,stt : ${bookPage.content}">
+            <td th:text="${currentPage * bookPage.size + stt.index + 1}"></td>
+            <td th:text="${book.title}"></td>
+            <td th:text="${book.author}"></td>
+            <td th:text="${book.isbn}"></td>
+            <td th:text="${book.publicationYear}"></td>
+            <td th:text="${#numbers.formatDecimal(book.price,0,'COMMA',0,'POINT')} + ' VNĐ'"></td>
+            <td>
+                <a th:href="@{/books/edit/{id}(id=${book.id})}"
+                   class="btn btn-warning btn-sm">
+                    Sửa
+                </a>
+                <a th:href="@{/books/delete/{id}(id=${book.id})}"
+                   onclick="return confirm('Bạn chắc chắn muốn xóa?')"
+                   class="btn btn-danger btn-sm">
+                    Xóa
+                </a>
+            </td>
+        </tr>
+
+        </tbody>
+    </table>
+
+    <!-- phan trang -->
+    <div class="d-flex justify-content-between align-items-center">
+
+        <div>
+            Trang <b th:text="${bookPage.number + 1}"></b> /
+            <b th:text="${bookPage.totalPages == 0 ? 1 : bookPage.totalPages}"></b>
+        </div>
+
+        <div>
+
+            <a th:if="${bookPage.hasPrevious()}"
+               th:href="@{/books(
+                    page=${bookPage.number - 1},
+                    keyword=${keyword},
+                    sortField=${sortField},
+                    sortDir=${sortDir})}"
+               class="btn btn-outline-primary btn-sm">
+                Previous
+            </a>
+
+            <a th:if="${bookPage.hasNext()}"
+               th:href="@{/books(
+                    page=${bookPage.number + 1},
+                    keyword=${keyword},
+                    sortField=${sortField},
+                    sortDir=${sortDir})}"
+               class="btn btn-outline-primary btn-sm">
+                Next
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
